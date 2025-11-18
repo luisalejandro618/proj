@@ -1,0 +1,326 @@
+/* Paleta beige y café claro */
+:root {
+  --beige: #f8f1e4;
+  --cafe: #a47e5b;
+  --cafe-oscuro: #7d5e3a;
+  --texto: #3e2f20;
+  --bg: #fffaf4;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--texto);
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: var(--beige);
+  color: var(--cafe-oscuro);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.logo span { color: var(--cafe); }
+
+nav button {
+  background: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--cafe-oscuro);
+  margin: 0 8px;
+  transition: 0.3s;
+}
+nav button.active, nav button:hover {
+  color: var(--cafe);
+}
+
+#user-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  background: var(--cafe);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover { background: var(--cafe-oscuro); }
+.btn.ghost {
+  background: transparent;
+  border: 2px solid var(--cafe);
+  color: var(--cafe-oscuro);
+}
+.btn.small { font-size: 0.9rem; padding: 6px 10px; }
+
+footer {
+  /* (Tu footer, si lo tenías) */
+}
+
+/* Páginas */
+.page {
+  padding: 20px;
+  transition: opacity 0.4s ease;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hidden { display: none !important; opacity: 0; }
+
+.hero {
+  text-align: center;
+  margin-top: 60px;
+}
+.hero h1 span { color: var(--cafe); }
+.hero-btns { margin-top: 20px; }
+
+/* Catálogo */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.product {
+  border: 1px solid var(--beige);
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+.product-info {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.product-info .title { font-weight: 600; }
+.product-info .desc { font-size: 0.9rem; color: #777; margin: 5px 0; flex-grow: 1; }
+.product-info .price { font-weight: bold; font-size: 1.1rem; margin: 10px 0; }
+.product-info .btn-comprar { width: 100%; }
+
+
+/* Perfil */
+.profile-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+/* Perfil Editable */
+#profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#profile-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+#profile-form input {
+  width: 100%;
+}
+#profile-form input:disabled {
+  background: #eee;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal {
+  display: flex;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: var(--beige);
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  color: var(--texto);
+}
+.modal-close {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--texto);
+}
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+.tabs button {
+  background: none;
+  border: none;
+  font-weight: bold;
+  color: var(--texto);
+}
+.tabs button.active {
+  color: var(--cafe);
+  border-bottom: 2px solid var(--cafe);
+}
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; 
+}
+.msg {
+  font-size: 0.9rem;
+  color: #b04b4b;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Carrito */
+#cart-count, #notif-count {
+  font-weight: bold;
+}
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cafe-oscuro);
+}
+.cart-summary strong {
+  font-size: 1.2rem;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cafe);
+}
+#cart-items-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+
+/* Layout para perfil, mascotas y citas */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+/* Formulario Mascotas y Citas */
+#mascota-form, #cita-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#mascota-form label, #cita-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+#mascota-form button, #cita-form button {
+  margin-top: 10px;
+}
+
+/* Lista de mascotas */
+.mascota-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--beige);
+}
+.mascota-item:last-child { border-bottom: none; }
+.mascota-item small { color: var(--cafe-oscuro); }
+.btn.danger { background-color: #b04b4b; }
+
+/* Lista de citas */
+.cita-item {
+  position: relative;
+  border: 1px solid var(--beige);
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.status-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--cafe);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Notificaciones */
+.notif-item {
+  padding: 10px;
+  border-bottom: 1px solid var(--cafe);
+}
+.notif-item:last-child { border: none; }
+.notif-item small { color: var(--cafe-oscuro); }
+
+/* Tabla de historial/vacunas */
+#vacunas-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+#vacunas-table th, #vacunas-table td {
+  border: 1px solid var(--beige);
+  padding: 8px;
+  text-align: left;
+}
+#vacunas-table th { background-color: var(--beige); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    display: none; /* Simplificar nav en móvil */
+  }
+  .product-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

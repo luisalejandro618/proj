@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnus.Pet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Magnus.<span>Pet</span></div>
+    <nav>
+      <button class="nav-btn active" data-route="home">Inicio</button>
+      <button class="nav-btn" data-route="catalog">Categorías</button>
+      <button class="nav-btn" data-route="mascotas">Mascotas</button>
+      <button class="nav-btn" data-route="citas">Citas</button>
+      <button class="nav-btn" data-route="about">Nosotros</button>
+      <button class="nav-btn" data-route="profile">Perfil</button>
+    </nav>
+    <div id="user-actions">
+      <button id="cart-btn" class="btn small ghost hidden" title="Carrito">
+        🛒 <span id="cart-count">(0)</span>
+      </button>
+      <button id="notif-btn" class="btn small ghost hidden" title="Notificaciones">
+        🔔 <span id="notif-count">(0)</span>
+      </button>
+      <button id="open-login" class="btn small">Iniciar sesión</button>
+      <button id="logout-btn" class="btn small hidden">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <section id="home" class="page">
+    <div class="hero">
+      <h1>Bienvenido a <span>Magnus.Pet</span></h1>
+      <p>Todo lo que tu mascota necesita, en un solo lugar.</p>
+      <div class="hero-btns">
+         <button class="btn" data-route="catalog">Ver Catálogo</button>
+         <button class="btn ghost" data-route="citas">Agendar Cita</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="page hidden">
+    <h2>Catálogo de productos</h2>
+    <div class="categories">
+      </div>
+    <div id="product-list" class="product-list">
+      </div>
+  </section>
+
+  <section id="mascotas" class="page hidden">
+    <h2>Mis Mascotas</h2>
+    <div class="profile-layout">
+      <div class="profile-card">
+        <h3>Registrar nueva mascota</h3>
+        <form id="mascota-form">
+          <input id="mascota-nombre" type="text" placeholder="Nombre de la mascota" required>
+          <input id="mascota-especie" type="text" placeholder="Especie (Ej: Perro, Gato)" required>
+          <input id="mascota-raza" type="text" placeholder="Raza">
+          <input id="mascota-edad" type="number" placeholder="Edad (años)">
+          <input id="mascota-genero" type="text" placeholder="Género (Macho/Hembra)">
+          <button class="btn" type="submit">Guardar Mascota</button>
+          <div id="mascota-msg" class="msg"></div>
+        </form>
+      </div>
+      <div class="profile-card history-card">
+        <h3>Mascotas registradas</h3>
+        <div id="mascotas-list">
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="citas" class="page hidden">
+    <h2>Mis Citas</h2>
+    <div class="profile-layout">
+      <div class="profile-card">
+        <h3>Agendar nueva cita</h3>
+        <form id="cita-form">
+          <label for="cita-mascota">Mascota:</label>
+          <select id="cita-mascota" required>
+            <option value="">Selecciona una mascota...</option>
+          </select>
+          <label for="cita-veterinario">Veterinario:</label>
+          <select id="cita-veterinario" required>
+            <option value="">Selecciona un veterinario...</option>
+          </select>
+          <label for="cita-fecha">Fecha:</label>
+          <input id="cita-fecha" type="date" required>
+          <label for="cita-hora">Hora:</label>
+          <input id="cita-hora" type="time" required>
+          <label for="cita-motivo">Motivo:</label>
+          <input id="cita-motivo" type="text" placeholder="Ej: Vacunación, Chequeo" required>
+          <button class="btn" type="submit">Agendar Cita</button>
+          <div id="cita-msg" class="msg"></div>
+        </form>
+      </div>
+      <div class="profile-card history-card">
+        <h3>Citas programadas</h3>
+        <div id="citas-list">
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="page hidden">
+    <h2>Tu perfil</h2>
+    <div id="profile-area" class="profile-layout">
+      
+      <form id="profile-form" class="profile-card">
+        <h3>Datos personales</h3>
+        <label for="profile-name">Nombre:</label>
+        <input type="text" id="profile-name" placeholder="Tu nombre completo">
+        
+        <label for="profile-email">Correo:</label>
+        <input type="email" id="profile-email" placeholder="Tu correo" disabled>
+        
+        <label for="profile-phone">Teléfono:</label>
+        <input type="tel" id="profile-phone" placeholder="Tu teléfono">
+        
+        <button class="btn" type="submit">Guardar Cambios</button>
+        <div id="profile-msg" class="msg"></div>
+      </form>
+
+      <div class="profile-card">
+        <h3>Saldo y monedas (Simulado)</h3>
+        <p><strong>Wallet:</strong> $<span id="profile-wallet"></span></p>
+        <p><strong>Coins:</strong> <span id="profile-coins"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="page hidden">
+    <h2>Sobre nosotros</h2>
+    <p>Somos <strong>Magnus.Pet</strong>, una tienda y clínica veterinaria integral dedicada al bienestar animal.</p>
+    <p>Nuestra misión es ofrecer productos de la más alta calidad, atención veterinaria confiable y servicios especializados, todo en un solo lugar. Entendemos que tu mascota es parte de tu familia, y por eso nos esforzamos en brindarles el mismo cuidado y respeto que te daríamos a ti.</p>
+    
+    <h3>Nuestros Servicios</h3>
+    <ul>
+        <li>Consultas veterinarias generales y de especialidad.</li>
+        <li>Planes de vacunación y desparasitación.</li>
+        <li>Cirugías y procedimientos hospitalarios.</li>
+        <li>Peluquería y spa canino y felino.</li>
+        <li>Venta de alimentos premium y medicados.</li>
+        <li>Amplio catálogo de accesorios, juguetes y medicinas.</li>
+    </ul>
+  </section>
+
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <div class="tabs">
+        <button id="tab-login" class="active">Iniciar sesión</button>
+        <button id="tab-register">Registrarse</button>
+      </div>
+      <form id="login-form">
+        <input id="login-identifier" type="text" placeholder="Correo electrónico" required>
+        <input id="login-password" type="password" placeholder="Contraseña" required>
+        <button class="btn" type="submit">Entrar</button>
+        <div id="login-msg" class="msg"></div>
+      </form>
+      <form id="register-form" class="hidden">
+        <input id="reg-name" type="text" placeholder="Nombre" required>
+        <input id="reg-lastname" type="text" placeholder="Apellido">
+        <input id="reg-email" type="email" placeholder="Correo electrónico" required>
+        <input id="reg-phone" type="tel" placeholder="Teléfono">
+        <input id="reg-password" type="password" placeholder="Contraseña" required>
+        <button class="btn" type="submit">Crear cuenta</button>
+        <div id="reg-msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+  
+  <div id="notif-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="notif-close" class="modal-close">&times;</button>
+      <h3>Notificaciones</h3>
+      <div id="notif-list"></div>
+    </div>
+  </div>
+
+  <div id="historial-modal" class="modal hidden">
+    <div class="modal-content" style="max-width: 600px;">
+      <button id="historial-close" class="modal-close">&times;</button>
+      <h3>Historial Clínico de <span id="historial-mascota-nombre"></span></h3>
+      <h4>Diagnóstico General</h4>
+      <p id="historial-diagnostico"></p>
+      <h4>Tratamiento</h4>
+      <p id="historial-tratamiento"></p>
+      <h4>Carnet de Vacunas</h4>
+      <table id="vacunas-table">
+        <thead>
+          <tr><th>Vacuna</th><th>Fecha Aplicación</th><th>Próxima Dosis</th></tr>
+        </thead>
+        <tbody id="vacunas-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content" style="max-width: 600px;">
+      <button id="cart-close" class="modal-close">&times;</button>
+      <h3>Tu Carrito</h3>
+      <div id="cart-items-list">
+        </div>
+      <div class="cart-summary">
+        <strong>Total: $<span id="cart-total">0</span></strong>
+        <button id="cart-checkout-btn" class="btn">Finalizar Compra</button>
+      </div>
+      <div id="cart-msg" class="msg"></div>
+    </div>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
